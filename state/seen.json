@@ -21,23 +21,25 @@
  },
  "_pending": {
   "f4a0a2ed4298": {
-   "sid": "mie",
-   "key": "custom:tif-2026-12-09",
-   "title": "Πάμε στο Thessaloniki Innovation Festival!",
+   "caption": "🚀 Πάμε στο Thessaloniki Innovation Festival!\n\nΤο πρώτο Thessaloniki Innovation Festival, που συνδιοργανώνουν η Endeavor Greece και τα Panathēnea, φέρνει στη Θεσσαλονίκη founders, επενδυτές, πανεπιστήμια και νέα ταλέντα για ομιλίες, workshops και networking.\n\nΟι φοιτητικές ομάδες του ΠΘ Hermes και Centaurus Racing συμμετέχουν ήδη ως community partners, και τώρα το Πανεπιστήμιο Θεσσαλίας στηρίζει κι αυτό τη διοργάνωση. Πάμε όλοι μαζί, οργανωμένα!\n\n🚌 Μονοήμερη, με λεωφορεία και έξοδα του Πανεπιστημίου\n📅 Τετάρτη 9 Δεκεμβρίου\n📍 Αποθήκες Γ & Δ, Λιμάνι Θεσσαλονίκης\n\nΣύντομα θα ανακοινώσουμε πώς δηλώνετε συμμετοχή και τις ώρες αναχώρησης. Μείνετε συντονισμένοι! 💙\n\n#uth #mie #ΠανεπιστήμιοΘεσσαλίας #ThessalonikiInnovationFestival",
+   "category": "ΕΚΔΗΛΩΣΗ",
+   "chat": "-5131620464",
    "date": "2026-11-30T00:41:01.353176+02:00",
    "excerpt": "Τετάρτη 9 Δεκεμβρίου, στο Λιμάνι Θεσσαλονίκης. Πάμε οργανωμένα ως Πανεπιστήμιο Θεσσαλίας, με λεωφορεία και έξοδα του Πανεπιστημίου. Μαζί μας οι Hermes και Centaurus Racing, community partners του φεστιβάλ.",
-   "link": "",
-   "category": "ΕΚΔΗΛΩΣΗ",
-   "caption": "🚀 Πάμε στο Thessaloniki Innovation Festival!\n\nΤο πρώτο Thessaloniki Innovation Festival, που συνδιοργανώνουν η Endeavor Greece και τα Panathēnea, φέρνει στη Θεσσαλονίκη founders, επενδυτές, πανεπιστήμια και νέα ταλέντα για ομιλίες, workshops και networking.\n\nΟι φοιτητικές ομάδες του ΠΘ Hermes και Centaurus Racing συμμετέχουν ήδη ως community partners, και τώρα το Πανεπιστήμιο Θεσσαλίας στηρίζει κι αυτό τη διοργάνωση. Πάμε όλοι μαζί, οργανωμένα!\n\n🚌 Μονοήμερη, με λεωφορεία και έξοδα του Πανεπιστημίου\n📅 Τετάρτη 9 Δεκεμβρίου\n📍 Αποθήκες Γ & Δ, Λιμάνι Θεσσαλονίκης\n\nΣύντομα θα ανακοινώσουμε πώς δηλώνετε συμμετοχή και τις ώρες αναχώρησης. Μείνετε συντονισμένοι! 💙\n\n#uth #mie #ΠανεπιστήμιοΘεσσαλίας #ThessalonikiInnovationFestival",
    "footer": [
     "Μονοήμερη · Τετάρτη 9/12",
     "Θεσσαλονίκη · Αποθήκες Γ & Δ"
    ],
    "img": "images/mie/tif_v1.jpg",
+   "key": "custom:tif-2026-12-09",
+   "link": "",
+   "msg": 129,
+   "preview": "🏛 Μηχανολόγων Μηχανικών ΠΘ\n\n🚀 Πάμε στο Thessaloniki Innovation Festival!\n\nΤο πρώτο Thessaloniki Innovation Festival, που συνδιοργανώνουν η Endeavor Greece και τα Panathēnea, φέρνει στη Θεσσαλονίκη founders, επενδυτές, πανεπιστήμια και νέα ταλέντα για ομιλίες, workshops και networking.\n\nΟι φοιτητικές ομάδες του ΠΘ Hermes και Centaurus Racing συμμετέχουν ήδη ως community partners, και τώρα το Πανεπιστήμιο Θεσσαλίας στηρίζει κι αυτό τη διοργάνωση. Πάμε όλοι μαζί, οργανωμένα!\n\n🚌 Μονοήμερη, με λεωφορεία και έξοδα του Πανεπιστημίου\n📅 Τετάρτη 9 Δεκεμβρίου\n📍 Αποθήκες Γ & Δ, Λιμάνι Θεσσαλονίκης\n\nΣύντομα θα ανακοινώσουμε πώς δηλώνετε συμμετοχή και τις ώρες αναχώρησης. Μείνετε συντονισμένοι! 💙\n\n#uth #mie #ΠανεπιστήμιοΘεσσαλίας #ThessalonikiInnovationFestival\n\n📱 + story\n\n✏️ Reply εδώ για αλλαγή (κείμενο = λεζάντα, «τίτλος: …», «περίληψη: …»)",
+   "sid": "mie",
    "story": "images/mie/tif_v1_story.jpg",
    "style": "blue",
-   "v": 1,
-   "resend": true
+   "title": "Πάμε στο Thessaloniki Innovation Festival!",
+   "v": 1
   }
  },
  "_tg_hello": [
