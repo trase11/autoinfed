@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
 from datetime import datetime
@@ -80,11 +81,49 @@ def _tracks(img: Image.Image, h: int) -> None:
 PAPER = (246, 248, 252)
 MUTED = (96, 112, 140)
 LINE = (214, 222, 236)
-STYLES = ("blue", "white", "photo")
+STYLES = ("blue", "white", "photo", "fest")
+# Χρώματα Thessaloniki Innovation Festival (από την αφίσα τους)
+FEST_BLUE = (8, 12, 240)
+FEST_MAG = (231, 69, 174)
+FEST_CORAL = (249, 91, 120)
+FEST_ORANGE = (250, 106, 86)
+FEST_YELLOW = (248, 254, 2)
+FEST_INK = (18, 16, 70)
+
+
+def _grad_box(img, box, stops):
+    """Οριζόντια διαβάθμιση χρωμάτων μέσα σε ορθογώνιο."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    w = max(1, x1 - x0)
+    xs = np.linspace(0, len(stops) - 1, w)
+    cols = np.array(stops, np.float32)
+    i = np.clip(xs.astype(int), 0, len(stops) - 2)
+    f = (xs - i)[:, None]
+    row = (cols[i] * (1 - f) + cols[i + 1] * f).astype(np.uint8)
+    band = np.repeat(row[None, :, :], max(1, y1 - y0), axis=0)
+    img.paste(Image.fromarray(band, "RGB"), (x0, y0))
+
+
+def _fest_rays(img, cx, cy, r0, r1, n=9, a0=200, a1=290):
+    """Οι μπλε «ακτίνες» της αφίσας του φεστιβάλ, σε μια γωνία."""
+    d = ImageDraw.Draw(img)
+    for k in range(n):
+        a = math.radians(a0 + (a1 - a0) * k / (n - 1))
+        da = math.radians(3.2)
+        pts = [(cx + r0 * math.cos(a - da), cy + r0 * math.sin(a - da)),
+               (cx + r1 * math.cos(a - da * 0.7), cy + r1 * math.sin(a - da * 0.7)),
+               (cx + r1 * math.cos(a + da * 0.7), cy + r1 * math.sin(a + da * 0.7)),
+               (cx + r0 * math.cos(a + da), cy + r0 * math.sin(a + da))]
+        d.polygon(pts, fill=FEST_BLUE)
 
 
 def _canvas(h: int, style: str) -> Image.Image:
     """blue = μπλε καμπάνια με γραμμές · white = λευκό με μπλε (για αντίθεση)."""
+    if style == "fest":
+        img = Image.new("RGB", (W, h), (255, 255, 255))
+        _grad_box(img, (0, 0, W, 14), [FEST_BLUE, FEST_MAG, FEST_CORAL, FEST_ORANGE])
+        _fest_rays(img, W + 30, h + 30, 100, 245, n=8, a0=190, a1=260)
+        return img
     if style == "white":
         img = Image.new("RGB", (W, h), PAPER)
         ImageDraw.Draw(img).rectangle([0, 0, W, 10], fill=MID)
@@ -122,9 +161,11 @@ def make_image(src: dict, title: str, date: datetime, excerpt: str, category: st
     H = 1920 if story else 1350
     top = 220 if story else 0           # στο story το Instagram καλύπτει πάνω/κάτω
     bottom = 300 if story else 0
-    wh = style == "white"
-    TXT, SUB, ACC = (NAVY, MUTED, MID) if wh else (WHITE, PALE, CYAN)
-    img = _canvas(H, "white" if wh else "blue")
+    fest = style == "fest"
+    wh = style in ("white", "fest")
+    TXT, SUB, ACC = (FEST_BLUE, FEST_INK, FEST_MAG) if fest else \
+        ((NAVY, MUTED, MID) if wh else (WHITE, PALE, CYAN))
+    img = _canvas(H, style if style in ("fest", "white") else "blue")
     d = ImageDraw.Draw(img)
     maxw = W - 2 * PAD
 
@@ -147,8 +188,8 @@ def make_image(src: dict, title: str, date: datetime, excerpt: str, category: st
     chip = _upper_gr(category) if category else "ΑΝΑΚΟΙΝΩΣΗ"
     cf = ImageFont.truetype(BOLD, 32)
     cw = d.textlength(chip, font=cf)
-    d.rounded_rectangle([PAD, y, PAD + cw + 44, y + 54], radius=27, fill=MID if wh else CYAN)
-    d.text((PAD + 22, y + 9), chip, font=cf, fill=WHITE if wh else NAVY)
+    d.rounded_rectangle([PAD, y, PAD + cw + 44, y + 54], radius=27, fill=FEST_YELLOW if fest else (MID if wh else CYAN))
+    d.text((PAD + 22, y + 9), chip, font=cf, fill=FEST_BLUE if fest else (WHITE if wh else NAVY))
     d.text((PAD + cw + 70, y + 9), date.strftime("%d.%m.%Y"), font=ImageFont.truetype(MED, 32), fill=SUB)
     y += 104
 
@@ -177,6 +218,8 @@ def make_image(src: dict, title: str, date: datetime, excerpt: str, category: st
     # --- Γαλάζια γραμμή + περίληψη στον χώρο που περισσεύει
     y += 26
     d.rounded_rectangle([PAD, y, PAD + 120, y + 8], radius=4, fill=ACC)
+    if fest:
+        _grad_box(img, (PAD, y, PAD + 160, y + 8), [FEST_BLUE, FEST_MAG, FEST_ORANGE])
     y += 40
     ef = ImageFont.truetype(REG, excerpt_size or (38 if story else 35))
     eh = int(ef.size * 1.38)
@@ -356,4 +399,68 @@ def photo_cover(src: dict, photo: Path, title: str, out: Path, story: bool = Fal
         d.line([(cx + 2, cy - 12), (cx + 14, cy), (cx + 2, cy + 12)], fill=WHITE, width=6, joint="curve")
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "JPEG", quality=92)
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Σελίδα πληροφοριών για καρουσέλ: μικρός τίτλος + λίστα «επικεφαλίδα / κείμενο»
+# --------------------------------------------------------------------------- #
+def info_slide(src: dict, kicker: str, title: str, rows: list, out: Path, style: str = "blue",
+               page: str = "", note: str = "") -> Path:
+    """rows = [(επικεφαλίδα, κείμενο), …]. Ίδιο φόντο/κεφαλίδα με το εξώφυλλο."""
+    H = 1350
+    fest = style == "fest"
+    wh = style in ("white", "fest")
+    TXT, SUB, ACC = (FEST_BLUE, FEST_INK, FEST_MAG) if fest else \
+        ((NAVY, MUTED, MID) if wh else (WHITE, PALE, CYAN))
+    img = _canvas(H, style if style in ("fest", "white") else "blue")
+    d = ImageDraw.Draw(img)
+    y0 = 70
+    logo = ROOT / "assets" / f"logo_{src.get('id', '')}.png"
+    lw = 0
+    if logo.exists():
+        lw, _ = _paste(img, logo, 92, (PAD, y0), navy=wh)
+    hx = PAD + (lw + 22 if lw else 0)
+    dept = "ΤΜΗΜΑ " + _upper_gr(re.sub(r"\s*ΠΘ$", "", src.get("name", "")))
+    d.text((hx, y0 + 8), dept, font=ImageFont.truetype(BLACK, 40), fill=TXT)
+    d.text((hx, y0 + 56), "ΠΑΝΕΠΙΣΤΗΜΙΟ ΘΕΣΣΑΛΙΑΣ", font=ImageFont.truetype(MED, 24), fill=SUB)
+
+    y = 230
+    cf = ImageFont.truetype(BOLD, 30)
+    k = _upper_gr(kicker)
+    cw = d.textlength(k, font=cf)
+    d.rounded_rectangle([PAD, y, PAD + cw + 44, y + 54], radius=27, fill=FEST_YELLOW if fest else (MID if wh else CYAN))
+    d.text((PAD + 22, y + 9), k, font=cf, fill=FEST_BLUE if fest else (WHITE if wh else NAVY))
+    y += 90
+    tf = ImageFont.truetype(BLACK, 92)
+    for ln in _wrap(d, _upper_gr(title), tf, W - 2 * PAD):
+        d.text((PAD, y), ln, font=tf, fill=TXT)
+        y += 92
+    y += 22
+    d.rounded_rectangle([PAD, y, PAD + 120, y + 8], radius=4, fill=ACC)
+    if fest:
+        _grad_box(img, (PAD, y, PAD + 160, y + 8), [FEST_BLUE, FEST_MAG, FEST_ORANGE])
+    y += 48
+
+    hf = ImageFont.truetype(BOLD, 38)
+    bf = ImageFont.truetype(REG, 34)
+    for head, body in rows:
+        d.ellipse([PAD, y + 14, PAD + 16, y + 30], fill=ACC)
+        for ln in _wrap(d, head, hf, W - 2 * PAD - 40):
+            d.text((PAD + 36, y), ln, font=hf, fill=TXT)
+            y += 46
+        for ln in _wrap(d, body, bf, W - 2 * PAD - 40):
+            d.text((PAD + 36, y), ln, font=bf, fill=SUB)
+            y += 44
+        y += 26
+    if note:
+        nf = ImageFont.truetype(MED, 28)
+        for ln in _wrap(d, note, nf, W - 2 * PAD):
+            d.text((PAD, y), ln, font=nf, fill=ACC)
+            y += 38
+    if page:
+        pf = ImageFont.truetype(BOLD, 28)
+        d.text((PAD, H - 80), page, font=pf, fill=SUB)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(out, "JPEG", quality=93)
     return out

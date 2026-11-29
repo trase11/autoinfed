@@ -573,6 +573,7 @@ def pchat(tg: Telegram, p: dict) -> str:
 def send_pending(tg: Telegram, src: dict, pid: str, p: dict, style: str | None = None) -> None:
     """Στέλνει (ξανά) την προεπισκόπηση στην ομάδα του τμήματος και θυμάται πού πήγε."""
     p["chat"] = chat_for(tg, src)
+    p.pop("sched_note", None)
     p["preview"] = preview_text(src, p)
     with tg.to(p["chat"]):
         if len(p.get("slides") or []) > 1:
@@ -761,6 +762,15 @@ def approval_round(tg: Telegram, cfg: dict, state: dict, new_jobs: list, categor
                 tg.set_status(p["msg"], p["preview"], "🧪 Δοκιμή — εγκρίθηκε, αλλά δεν ανεβαίνει στο Instagram")
             del pending[pid]
             continue
+        if p.get("approved") and p.get("publish_at") and \
+                datetime.fromisoformat(p["publish_at"]) > datetime.now(timezone.utc):
+            if not p.get("sched_note"):          # μία φορά: «εγκρίθηκε, περιμένει την ώρα του»
+                when = datetime.fromisoformat(p["publish_at"]).astimezone(ATHENS)
+                with tg.to(pchat(tg, p)):
+                    tg.set_status(p["msg"], p["preview"], f"⏰ Εγκρίθηκε — θα ανέβει {when:%d/%m στις %H:%M}"
+                                  + (f" (από {p['by']})" if p.get("by") else ""))
+                p["sched_note"] = True
+            continue
         if p.get("approved") and p["sid"] in srcs:
             img = [ROOT / x for x in p["slides"]] if p.get("slides") else ROOT / p["img"]
             ready.append((srcs[p["sid"]], p["key"], p["title"], datetime.fromisoformat(p["date"]),
@@ -825,6 +835,9 @@ def preview_text(src: dict, p: dict) -> str:
         extra = f"\n\n🖼 Καρουσέλ με {len(p['slides'])} εικόνες" + extra
     hint = "\n\n✏️ Reply εδώ για αλλαγή (κείμενο = λεζάντα, «τίτλος: …», «περίληψη: …»)"
     head = ("🧪 ΔΟΚΙΜΗ (δεν θα ανέβει)\n" if p.get("test") else "") + f"🏛 {src.get('name', '')}\n\n"
+    if p.get("publish_at"):
+        when = datetime.fromisoformat(p["publish_at"]).astimezone(ATHENS)
+        head = f"⏰ Προγραμματισμένο: θα ανέβει {when:%d/%m στις %H:%M} μετά το ✅\n" + head
     room = 1024 - len(head) - len(extra) - len(hint)
     return head + (cap if len(cap) <= room else cap[:room - 1] + "…") + extra + hint
 
