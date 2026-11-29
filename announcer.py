@@ -767,7 +767,7 @@ def approval_round(tg: Telegram, cfg: dict, state: dict, new_jobs: list, categor
             if not p.get("sched_note"):          # μία φορά: «εγκρίθηκε, περιμένει την ώρα του»
                 when = datetime.fromisoformat(p["publish_at"]).astimezone(ATHENS)
                 with tg.to(pchat(tg, p)):
-                    tg.set_status(p["msg"], p["preview"], f"⏰ Εγκρίθηκε — θα ανέβει {when:%d/%m στις %H:%M}"
+                    tg.set_status(p["msg"], p.get("preview", ""), f"⏰ Εγκρίθηκε — θα ανέβει {when:%d/%m στις %H:%M}"
                                   + (f" (από {p['by']})" if p.get("by") else ""))
                 p["sched_note"] = True
             continue
