@@ -20,14 +20,38 @@
  "_eclass_last": {
   "mie": 1796132149.8165176
  },
- "_pending": {},
+ "_pending": {
+  "b7f2e64feba7": {
+   "caption": "Ησησησκσ\n\n#uth #mie #ΠανεπιστήμιοΘεσσαλίας",
+   "category": "",
+   "chat": "-5131620464",
+   "date": "2026-12-01T15:40:35.434855+02:00",
+   "excerpt": "",
+   "img": "images/mie/custom_d12ff78b9120/s00_v0.jpg",
+   "key": "custom:d12ff78b9120",
+   "kind": "custom",
+   "link": "",
+   "msg": 142,
+   "own_cover": false,
+   "preview": "🏛 Μηχανολόγων Μηχανικών ΠΘ\n\nΗσησησκσ\n\n#uth #mie #ΠανεπιστήμιοΘεσσαλίας\n\n📱 + story\n\n✏️ Reply εδώ για αλλαγή (κείμενο = λεζάντα, «τίτλος: …», «περίληψη: …»)",
+   "raws": [],
+   "sid": "mie",
+   "slides": [
+    "images/mie/custom_d12ff78b9120/s00_v0.jpg"
+   ],
+   "story": "images/mie/custom_d12ff78b9120/story_v0.jpg",
+   "style": "blue",
+   "title": "Ησησησκσ",
+   "v": 0
+  }
+ },
  "_tg_hello": [
   "-5131620464"
  ],
  "_tg_kb": {
   "-5131620464": "mie"
  },
- "_tg_offset": 811151754,
+ "_tg_offset": 811151757,
  "mie": {
   "attempts": {},
   "eclass_feeds": [],
