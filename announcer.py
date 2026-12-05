@@ -19,7 +19,7 @@ import subprocess
 import sys
 import textwrap
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -993,12 +993,31 @@ def main() -> int:
             # αυτή θα γίνει όταν προστεθεί το token του.
             log(f"·  {sid}: δεν υπάρχει ακόμα token στο IG_TOKENS, παράλειψη")
             continue
+        down = state.setdefault("_down", {})
         try:
             entries = fetch_entries(src, args.feed_file)
         except Exception as e:  # ένα site που έπεσε δεν σταματάει τους υπόλοιπους
-            log(f"⚠️  {sid}: {e}")
-            had_error = True
+            net = isinstance(e, requests.RequestException)
+            log(f"⚠️  {sid}: {'το site δεν απαντά' if net else 'σφάλμα'}: {str(e)[:160]}")
+            if not net:
+                had_error = True              # πραγματικό σφάλμα (π.χ. στον κώδικα): κόκκινο στο GitHub
+                continue
+            # Το site είναι πεσμένο: δεν είναι δικό μας σφάλμα, οπότε δεν «κοκκινίζουμε» κάθε 5'.
+            # Αν κρατήσει πάνω από 3 ώρες, ειδοποιούμε μία φορά στο Telegram.
+            info = down.setdefault(sid, {"since": datetime.now(timezone.utc).isoformat()})
+            since = datetime.fromisoformat(info["since"])
+            if not info.get("told") and datetime.now(timezone.utc) - since > timedelta(hours=3) and tg:
+                with tg.to(chat_for(tg, src)):
+                    tg.notify(f"⚠️ Το site {src.get('site') or src.get('feed', '')} δεν απαντά από τις "
+                              f"{since.astimezone(ATHENS):%H:%M}. Οι ανακοινώσεις του θα έρθουν μόλις επανέλθει.")
+                info["told"] = True
             continue
+        if sid in down:
+            if down[sid].get("told") and tg:
+                with tg.to(chat_for(tg, src)):
+                    tg.notify(f"✅ Το site {src.get('site') or ''} λειτουργεί ξανά.")
+            log(f"✓  {sid}: το site απαντά ξανά")
+            del down[sid]
 
         first_time = sid not in state
         if eclass_courses(src) and not args.feed_file and not first_time:
