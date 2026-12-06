@@ -406,7 +406,7 @@ def photo_cover(src: dict, photo: Path, title: str, out: Path, story: bool = Fal
 # Σελίδα πληροφοριών για καρουσέλ: μικρός τίτλος + λίστα «επικεφαλίδα / κείμενο»
 # --------------------------------------------------------------------------- #
 def info_slide(src: dict, kicker: str, title: str, rows: list, out: Path, style: str = "blue",
-               page: str = "", note: str = "") -> Path:
+               page: str = "", note: str = "", head_size: int = 38, body_size: int = 34) -> Path:
     """rows = [(επικεφαλίδα, κείμενο), …]. Ίδιο φόντο/κεφαλίδα με το εξώφυλλο."""
     H = 1350
     fest = style == "fest"
@@ -442,17 +442,17 @@ def info_slide(src: dict, kicker: str, title: str, rows: list, out: Path, style:
         _grad_box(img, (PAD, y, PAD + 160, y + 8), [FEST_BLUE, FEST_MAG, FEST_ORANGE])
     y += 48
 
-    hf = ImageFont.truetype(BOLD, 38)
-    bf = ImageFont.truetype(REG, 34)
+    hf = ImageFont.truetype(BOLD, head_size)
+    bf = ImageFont.truetype(REG, body_size)
     for head, body in rows:
         d.ellipse([PAD, y + 14, PAD + 16, y + 30], fill=ACC)
         for ln in _wrap(d, head, hf, W - 2 * PAD - 40):
             d.text((PAD + 36, y), ln, font=hf, fill=TXT)
-            y += 46
+            y += int(head_size * 1.2)
         for ln in _wrap(d, body, bf, W - 2 * PAD - 40):
             d.text((PAD + 36, y), ln, font=bf, fill=SUB)
-            y += 44
-        y += 26
+            y += int(body_size * 1.3)
+        y += int(body_size * 0.75)
     if note:
         nf = ImageFont.truetype(MED, 28)
         for ln in _wrap(d, note, nf, W - 2 * PAD):
