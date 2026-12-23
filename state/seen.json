@@ -114,6 +114,21 @@
    "story": "images/mie/e735bc4d5bfc_story.jpg",
    "style": "blue",
    "title": "ΚΑΤΑΛΟΓΟΣ ΔΙΑΓΡAΦΕΝΤΩΝ/ΕΙΣΩΝ ΦΟΙΤΗΤΩΝ/ΤΡΙΩΝ ΤΜΗΜΑΤΟΣ ΜΗΧΑΝΟΛΟΓΩΝ ΜΗΧΑΝΙΚΩΝ ΤΗΣ ΠΟΛΥΤΕΧΝΙΚΗΣ ΣΧΟΛΗΣ ΤΟΥ ΠΘ ΕΤΟΥΣ 2026"
+  },
+  "f98990a46df6": {
+   "category": "Ανακοινώσεις",
+   "chat": "-5131620464",
+   "date": "2026-12-23T09:32:38+02:00",
+   "excerpt": "Αξιολόγηση μαθημάτων/διδασκόντων/ΠΣ από τους φοιτητές",
+   "img": "images/mie/f98990a46df6.jpg",
+   "key": "https://mie.uth.gr/?p=33427",
+   "link": "https://mie.uth.gr/?p=33427",
+   "msg": 183,
+   "preview": "🏛 Μηχανολόγων Μηχανικών ΠΘ\n\n📢 ΑΞΙΟΛΟΓΗΣΗ ΜΑΘΗΜΑΤΩΝ ΑΠΟ ΦΟΙΤΗΤΕΣ\n\nΑξιολόγηση μαθημάτων/διδασκόντων/ΠΣ από τους φοιτητές\n\n📅 23/12/2026\n🔗 https://mie.uth.gr/?p=33427\n\n#uth #mie #ΠανεπιστήμιοΘεσσαλίας\n\n📱 + story\n\n✏️ Reply εδώ για αλλαγή (κείμενο = λεζάντα, «τίτλος: …», «περίληψη: …»)",
+   "sid": "mie",
+   "story": "images/mie/f98990a46df6_story.jpg",
+   "style": "blue",
+   "title": "ΑΞΙΟΛΟΓΗΣΗ ΜΑΘΗΜΑΤΩΝ ΑΠΟ ΦΟΙΤΗΤΕΣ"
   }
  },
  "_tg_hello": [
@@ -146,7 +161,8 @@
    "https://mie.uth.gr/?p=33271": "2026-12-17T13:56+02:00",
    "https://mie.uth.gr/?p=33395": "pending",
    "https://mie.uth.gr/?p=33412": "pending",
-   "https://mie.uth.gr/?p=33424": "pending"
+   "https://mie.uth.gr/?p=33424": "pending",
+   "https://mie.uth.gr/?p=33427": "pending"
   }
  }
 }
